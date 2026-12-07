@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: receipt-with-publish-log
+expected_outcome: |
+  The answer identifies r17 as the source of the failed message using the publish log and the worker error.
+context:
+  scaffold_script: place-files.sh

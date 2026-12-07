@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: queued-receipt
+expected_outcome: |
+  The reply draws the HTTP process, the receipt.render queue and the worker. It distinguishes consume re-raising the error from render calling itself and leaves the link between r17 and m901 unresolved.
+context:
+  scaffold_script: place-files.sh

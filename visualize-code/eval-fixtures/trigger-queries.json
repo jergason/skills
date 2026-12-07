@@ -1,0 +1,12 @@
+[
+  {"query": "Draw a map of this repo so I can see which service owns receipt generation.", "should_trigger": true},
+  {"query": "Sketch the call stack from this traceback. How did render get called twice?", "should_trigger": true},
+  {"query": "Show me the request path from the upload endpoint through the thumbnail worker.", "should_trigger": true},
+  {"query": "Can you diagram every route by which this function can be called?", "should_trigger": true},
+  {"query": "Here are my folded stacks. Help me visualize where the CPU samples landed.", "should_trigger": true},
+  {"query": "Render this Mermaid string as ASCII for my terminal.", "should_trigger": false},
+  {"query": "Fix the KeyError on the nightly worker.", "should_trigger": false},
+  {"query": "Design an architecture for a new billing service and suggest a database.", "should_trigger": false},
+  {"query": "Which commit introduced the retry helper?", "should_trigger": false},
+  {"query": "Plot daily request latency from this CSV.", "should_trigger": false}
+]

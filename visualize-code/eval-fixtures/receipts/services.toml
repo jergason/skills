@@ -1,0 +1,7 @@
+[processes.http]
+entry = "receipts:post_receipt"
+route = "POST /receipts"
+
+[processes.worker]
+entry = "receipts:consume"
+subscription = "receipt.render"

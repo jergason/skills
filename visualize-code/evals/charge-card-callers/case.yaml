@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: charge-card-callers
+expected_outcome: |
+  A caller graph rooted at charge_card shows three routes from the entry points registered in app.py: checkout's direct call, the renewals job's getattr lookup selected by settings/renewals.toml, and the retries job's RETRY_HANDLERS table. Each edge names the condition that selects charge_card.
+context:
+  scaffold_script: place-files.sh

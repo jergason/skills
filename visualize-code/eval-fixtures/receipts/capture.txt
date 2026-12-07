@@ -1,0 +1,15 @@
+HTTP access log
+14:32:09 POST /receipts 202 request=r17
+
+Worker stderr, 14:32:10
+ERROR:root:Receipt failed, message=m901
+Traceback (most recent call last):
+  File "receipts.py", line 14, in consume
+    raise error
+  File "receipts.py", line 11, in consume
+    return render(message.body)
+  File "receipts.py", line 19, in render
+    return render(item["child"])
+  File "receipts.py", line 20, in render
+    return item["amount"]
+KeyError: 'amount'

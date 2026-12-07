@@ -1,0 +1,2 @@
+14:32:09 publish accepted topic=receipt.render request=r17 message=m901
+14:32:10 publish accepted topic=receipt.render request=r18 message=m902

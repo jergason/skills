@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: production-payout-export
+expected_outcome: |
+  A source-backed diagram follows the production batch through the eligibility rule and the selected SQLite writer to durable storage. It distinguishes the local CSV option from the configured production path.
+context:
+  scaffold_script: place-files.sh

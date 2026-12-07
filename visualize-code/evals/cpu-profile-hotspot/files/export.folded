@@ -1,0 +1,10 @@
+python3;serve;handle_export;load_rows;db.fetchmany 380
+python3;serve;handle_export;load_rows;decode_row 60
+python3;serve;handle_export;render;serialize_row;json.dumps 290
+python3;serve;handle_export;render;serialize_row 20
+python3;serve;handle_export;render;gzip.compress 110
+python3;serve;handle_export;audit.record;json.dumps 240
+python3;serve;handle_export;audit.record;socket.send 30
+python3;serve;handle_export 10
+python3;serve;healthcheck 15
+python3;gc.collect 25

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cpu-profile-hotspot
+expected_outcome: |
+  A flame graph or weighted call tree labels its unit as CPU samples and separates a frame's total from its own samples. It shows json.dumps as the largest leaf, split between render and audit.record, and says the folded profile doesn't record the order the steps ran in.
+context:
+  scaffold_script: place-files.sh

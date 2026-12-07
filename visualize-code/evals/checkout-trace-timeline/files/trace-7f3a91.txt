@@ -1,0 +1,13 @@
+Trace 7f3a91 · GET /cart/checkout · exported from the tracing UI
+Times are milliseconds from the start of the root span.
+
+span  parent  service    name                  start    end
+s1    -       api        GET /cart/checkout        0   2410
+s2    s1      api        auth.verify               5     45
+s3    s1      api        fetch_cart               50    310
+s4    s1      pricing    fetch_prices             50    620
+s5    s1      inventory  fetch_inventory          50   1690
+s6    s5      inventory  inventory.db.query       80   1650
+s7    s1      promo      fetch_promotions         50    540
+s8    s1      tax        tax.quote              1700   2380
+s9    s8      tax        tax.http.post          1710   2370

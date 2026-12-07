@@ -1,6 +1,6 @@
 # Evals
 
-Each skill keeps its cases in `<skill>/evals/<case>/` (`case.yaml`, `prompt.md`, `graders/`, optional `place-files.sh` and `files/`) and a trigger set in `<skill>/eval-fixtures/trigger-queries.json`. They run with `claude plugin eval`.
+`claude plugin eval` discovers behavior cases in `<skill>/evals/<case>/`. Each case has a prompt and graders, and can include a scaffold that puts files in the agent's working directory. The separate `eval-fixtures/trigger-queries.json` checks when Claude selects the skill.
 
 ## Running
 
@@ -19,6 +19,17 @@ Two local snags stop every case that grants Bash:
 
 - Every directory on `PATH` must be readable. A root-only `/usr/local/bin` (`drwx------`) fails with "a PATH directory could not be examined for keychain credential helpers (EACCES)".
 - A shell function wrapping `claude` that sets `CLAUDE_CONFIG_DIR` has to work in non-interactive shells, or child runs come back "Not logged in". `command claude` skips the wrapper.
+
+## Checking skill selection
+
+Use the `scripts.run_eval` module from Anthropic's `skill-creator` with a signed-in Claude CLI. From the skill under test, set `PYTHONPATH` to the directory that contains the runner's `scripts/` folder. For the standard Claude plugin marketplace checkout, run
+
+```sh
+PYTHONPATH="$HOME/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator" \
+  python3 -m scripts.run_eval --skill-path . --eval-set eval-fixtures/trigger-queries.json
+```
+
+Each query has a `should_trigger` value. The JSON report shows how often Claude selected the description for each query. Use the behavior cases above to check the answer after selection.
 
 ## Writing graders
 

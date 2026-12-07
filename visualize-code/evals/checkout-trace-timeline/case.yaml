@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: checkout-trace-timeline
+expected_outcome: |
+  A timeline puts the four fetches in separate lanes so their overlap is visible. The answer says caching prices wouldn't shorten this request, because fetch_prices finished while fetch_inventory was still running, and that inventory.db.query and tax.quote account for the wall time.
+context:
+  scaffold_script: place-files.sh
