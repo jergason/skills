@@ -20,16 +20,10 @@
       margin: -2px 0 0 calc(0px - var(--hotspot)) }
     #cursor[data-shape="hand"] { --hotspot: 9px }
     #cursor[data-shape="text"] { --hotspot: 12px; margin-top: -15px }
-    #cursor svg {
-      display: block; width: 100%; height: 100%; overflow: visible;
-      filter: drop-shadow(0 1px 1.2px rgb(0 0 0 / 42%));
-      transform-origin: var(--hotspot) 2px; transition: transform 125ms var(--ease-out);
-    }
-    #cursor[data-shape="text"] svg { transform-origin: center }
+    #cursor svg { width: 100%; height: 100%; filter: drop-shadow(0 1px 1px #555) }
     #cursor path { display: none }
     #cursor[data-shape="arrow"] .arrow, #cursor[data-shape="hand"] .hand,
     #cursor[data-shape="text"] .beam { display: inline }
-    #cursor[data-pressed] svg { transform: scale(.94) }
     #contact { width: 36px; height: 36px; margin: -18px }
     #contact::after {
       content: ""; position: absolute; inset: 0; border-radius: 50%;
@@ -47,29 +41,17 @@
     #end { border-width: 0 2px 2px 0; border-bottom-right-radius: 4px }
     #keys {
       position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 3px; align-items: stretch; padding: 2px 2px 4px;
+      display: flex; gap: 3px; padding: 3px;
       border-radius: 9px; background: #454542;
-      box-shadow: 0 0 0 1px rgb(255 255 255 / 56%), 0 2px 3px rgb(24 24 27 / 16%),
-        0 5px 12px rgb(24 24 27 / 12%);
     }
     #keys[data-above] { top: 16px; bottom: auto }
     kbd {
-      display: inline-flex; align-items: center; justify-content: center; gap: .38em;
-      min-width: 1.75em; padding: .15em .48em .22em; border-radius: 7px;
+      min-width: 1.75em; text-align: center; padding: .15em .4em; border-radius: 6px;
       font: 550 clamp(20px, 2.1vw, 26px)/1.15 system-ui, sans-serif;
-      color: #25262a; background: #f8f7f3; white-space: nowrap;
-      box-shadow: inset 0 -2px #c9c7c1, inset 0 1px #fff;
-    }
-    #keys[data-down] kbd { background: #ebe9e3; box-shadow: inset 0 1px 1px #d9d7d0 }
-    kbd small { font: inherit; font-size: .83em }
-    @media (max-width: 440px) {
-      #keys { gap: 2px }
-      kbd:not(:last-child) small { display: none }
+      color: #25262a; background: #f8f7f3;
     }
     @media (prefers-reduced-motion: reduce) {
-      #cursor svg, #cursor[data-pressed] svg, #contact::after, #contact[data-down]::after {
-        transform: none;
-      }
+      #contact::after, #contact[data-down]::after { transform: none }
     }
   </style>
   <div id="surface">
@@ -125,10 +107,8 @@
     pressedAt = performance.now();
     place(contact, event.clientX, event.clientY);
     contact.setAttribute("data-down", "");
-    cursor.setAttribute("data-pressed", "");
   });
   function release() {
-    cursor.removeAttribute("data-pressed");
     clearTimeout(releaseTimer);
     releaseTimer = setTimeout(() => contact.removeAttribute("data-down"),
       Math.max(0, 125 - (performance.now() - pressedAt)));
@@ -176,32 +156,25 @@
     keys.toggleAttribute("data-above", Boolean(overlap && rect.top > keys.offsetHeight + 24));
   }
 
-  const legends = new Map([
-    ["Tab", ["⇥", "tab"]], ["Enter", ["↵", "return"]], ["Escape", ["esc"]],
-    ["Backspace", ["⌫"]], ["Delete", ["del"]], ["Home", ["home"]], ["End", ["end"]],
-    ["PageUp", ["pg up"]], ["PageDown", ["pg dn"]], [" ", ["space"]],
-    ["ArrowUp", ["↑"]], ["ArrowDown", ["↓"]], ["ArrowLeft", ["←"]], ["ArrowRight", ["→"]],
+  const labels = new Map([
+    ["Tab", "Tab"], ["Enter", "Enter"], ["Escape", "Esc"], ["Backspace", "⌫"],
+    ["Delete", "Del"], ["Home", "Home"], ["End", "End"], [" ", "Space"],
+    ["PageUp", "PgUp"], ["PageDown", "PgDn"], ["ArrowUp", "↑"], ["ArrowDown", "↓"],
+    ["ArrowLeft", "←"], ["ArrowRight", "→"],
   ]);
-  function keycap([symbol, legend]) {
+  function keycap(label) {
     const cap = document.createElement("kbd");
-    cap.textContent = symbol;
-    if (legend) {
-      const small = document.createElement("small");
-      small.textContent = legend;
-      cap.append(small);
-    }
+    cap.textContent = label;
     return cap;
   }
   let clearKeys;
-  let liftKeys;
   let displayedCode;
-  let keyDownAt;
   listen("keydown", event => {
     const target = event.composedPath()[0];
     const editing = target.isContentEditable || target.closest?.("input, textarea, [role=textbox]");
     const chord = event.metaKey || event.ctrlKey || event.altKey;
     if (event.isComposing || event.getModifierState("AltGraph")) return;
-    const key = legends.get(event.key);
+    const key = labels.get(event.key);
     const printableShortcut = (chord || !editing) && /^[!-~]$/.test(event.key);
     const functionKey = /^F(?:[1-9]|1[0-9]|2[0-4])$/.test(event.key);
     if (!key && !printableShortcut && !functionKey) {
@@ -216,24 +189,19 @@
     cursor.hidden = true;
     const mac = navigator.platform.startsWith("Mac");
     const caps = [
-      event.ctrlKey && ["ctrl"], event.altKey && (mac ? ["⌥", "opt"] : ["alt"]),
-      event.shiftKey && ["⇧", "shift"], event.metaKey && (mac ? ["⌘", "cmd"] : ["meta"]),
-      key || [event.key.toUpperCase()],
+      event.ctrlKey && "Ctrl", event.altKey && (mac ? "⌥" : "Alt"),
+      event.shiftKey && "Shift", event.metaKey && (mac ? "⌘" : "Meta"),
+      key || event.key.toUpperCase(),
     ].filter(Boolean);
     keys.replaceChildren(...caps.map(keycap));
     keys.hidden = false;
-    keys.setAttribute("data-down", "");
     displayedCode = event.code || event.key;
-    keyDownAt = performance.now();
     positionKeys(focused?.getBoundingClientRect());
     clearTimeout(clearKeys);
-    clearTimeout(liftKeys);
   });
   listen("keyup", event => {
     if ((event.code || event.key) !== displayedCode) return;
     displayedCode = null;
-    liftKeys = setTimeout(() => keys.removeAttribute("data-down"),
-      Math.max(0, 100 - (performance.now() - keyDownAt)));
     clearKeys = setTimeout(() => { keys.hidden = true; }, 1000);
   });
   listen("input", () => { cursor.hidden = true; });
