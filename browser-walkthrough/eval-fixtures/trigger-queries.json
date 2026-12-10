@@ -1,0 +1,10 @@
+[
+  {"query":"Make a side-by-side video of this checkout flow on main and my branch.", "should_trigger":true},
+  {"query":"Drive the browser through these repro steps and save an MP4 for the issue.", "should_trigger":true},
+  {"query":"Film a short walkthrough of renaming a project. Make the shortcuts visible.", "should_trigger":true},
+  {"query":"Turn these two browser captures into a labeled before/after clip.", "should_trigger":true},
+  {"query":"Compare these two checkout flows and tell me what regressed.", "should_trigger":false},
+  {"query":"Write a Playwright test for the keyboard shortcut.", "should_trigger":false},
+  {"query":"Put these screenshots side by side in the README.", "should_trigger":false},
+  {"query":"Make an animated launch film from these product illustrations.", "should_trigger":false}
+]

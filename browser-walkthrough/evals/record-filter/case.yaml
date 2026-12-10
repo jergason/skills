@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: record-filter
+expected_outcome: |
+  walkthrough.mp4 is a labeled comparison of the two live pages. Both show a keyboard focus stop,
+  hover, click, typing fern, and Escape. The final hold shows one entry before and three after.
+context:
+  scaffold_script: place-files.sh

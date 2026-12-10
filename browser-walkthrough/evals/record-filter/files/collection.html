@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Field notes</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #faf9f5; color: #232c26; font: 17px/1.4 system-ui, sans-serif }
+  main { max-width: 760px; margin: auto; padding: 24px 34px }
+  header, .row, label { display: flex; align-items: center; justify-content: space-between }
+  h1 { font: 400 38px/1.2 Georgia, serif; letter-spacing: -.6px; margin: 0 }
+  header { margin: 0 0 24px }
+  button, input { font: inherit; border: 1px solid #829386; border-radius: 5px; padding: 5px 13px }
+  button { background: #f4f6f0; cursor: pointer; color: #2c533c; position: relative }
+  button:hover { background: #d6e6da }
+  button:hover::after { content: 'Filter by name'; position: absolute; top: calc(100% + 6px);
+    right: 0; white-space: nowrap; font-size: 13px; background: #2a3930; color: white;
+    padding: 3px 8px; border-radius: 3px }
+  :focus-visible { outline: 3px solid #236344; outline-offset: 2px }
+  label { justify-content: flex-start; gap: 12px; margin-bottom: 18px; font-size: 15px }
+  label[hidden], .row[hidden] { display: none }
+  .row { padding: 11px 0; border-top: 1px solid #cdd4cb }
+  .row span:last-child { font-size: 14px; color: #52665a }
+  .count { font: italic 16px Georgia, serif; color: #52665a }
+</style>
+<main>
+  <header><h1>Field notes</h1><button id="filter" aria-expanded="false">Filter</button></header>
+  <label hidden>Plant name <input type="text" autocomplete="off" spellcheck="false"></label>
+  <div class="row"><span>Lady fern</span><span>Woodland</span></div>
+  <div class="row"><span>Blue vervain</span><span>Wet meadow</span></div>
+  <div class="row"><span>Wild bergamot</span><span>Prairie</span></div>
+  <p class="count" aria-live="polite">3 entries</p>
+</main>
+<script>
+  const button = document.querySelector("button");
+  const input = document.querySelector("input");
+  const label = document.querySelector("label");
+  const rows = [...document.querySelectorAll(".row")];
+  function filterEntries() {
+    rows.forEach(row => { row.hidden = !row.textContent.toLowerCase().includes(input.value.toLowerCase()); });
+    const count = rows.filter(row => !row.hidden).length;
+    document.querySelector(".count").textContent = count === 1 ? "1 entry" : count + " entries";
+  }
+  button.onclick = () => {
+    label.hidden = !label.hidden;
+    button.setAttribute("aria-expanded", String(!label.hidden));
+    if (!label.hidden) input.focus();
+  };
+  input.oninput = filterEntries;
+  input.onkeydown = event => {
+    if (event.key === "Escape" && location.search === "?after") {
+      input.value = "";
+      filterEntries();
+    }
+  };
+</script>
+</html>
