@@ -1,6 +1,6 @@
 ---
 name: diagram-flows
-description: Use when visualizing architecture, code flow, state machines, sequences, entity relationships, or bar and line charts in the terminal. Renders Mermaid diagrams and charts as ASCII/unicode art. Triggers on "draw a diagram", "visualize this flow", "show me the architecture", "sequence diagram", "flowchart", "state machine", "ER diagram", "terminal chart".
+description: Render Mermaid diagrams and charts as ASCII/Unicode art in the terminal, including flowcharts, state, sequence, class and ER diagrams, and bar and line charts. Use when a diagram or chart should appear in the terminal or be pasted as text. Deciding what a code architecture or call-path diagram should show is visualize-code's job; this skill renders the result.
 allowed-tools: Bash(bun run ${CLAUDE_SKILL_DIR}/render.ts *)
 ---
 
