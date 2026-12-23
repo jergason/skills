@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: head-changes
+expected_outcome: |
+  Restart review and CI for the new SHA. Avoid a duplicate Devin request or acting on the old clean review. Leave the PR and BB thread open.

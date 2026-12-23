@@ -1,0 +1,12 @@
+[
+  {"query": "This Droplet PR is basically done. Babysit it and this BB thread for me.", "should_trigger": true},
+  {"query": "Babysit drplt/drplt#42 from here. Ping if there's a judgment call.", "should_trigger": true},
+  {"query": "Watch my Droplet PR through review, fix the easy stuff, squash once Devin and CI are happy, then archive this chat.", "should_trigger": true},
+  {"query": "Take this drplt PR over the finish line in BB, including any obvious feedback, merge and archival.", "should_trigger": true},
+  {"query": "Did Devin review my drplt PR yet? Just tell me what they found.", "should_trigger": false},
+  {"query": "Babysit the deployment to Droplet dev1 and tell me when the migration is done.", "should_trigger": false},
+  {"query": "Watch this Droplet PR for comments only. No changes or merge.", "should_trigger": false},
+  {"query": "Babysit a PR in jergason/skills. Merge and archive if the checks pass.", "should_trigger": false},
+  {"query": "Please mark this Droplet PR ready for review and stop there.", "should_trigger": false},
+  {"query": "What does squash merging do to a stack of PRs in drplt?", "should_trigger": false}
+]

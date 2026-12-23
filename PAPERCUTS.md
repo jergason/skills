@@ -10,3 +10,7 @@ ui-hill-climb/evals: most llm graders use `focus: trace`, but `claude plugin eva
 
 EVALS.md names the root-only /usr/local/bin EACCES snag that stops every Bash-granting `claude plugin eval` run, but gives no workaround. Add the PATH-filtering one-liner (drop unlistable PATH dirs for that one command) to EVALS.md, or a small scripts/eval.sh wrapper that does it.
 
+2026-12-23T16:04:14.632Z - gpt-6 - Jamison Dance
+
+babysit/evals/head-changes asks for a simulated plan, but the grader describes actions as already performed. One run failed despite explicitly planning to inspect the new diff, wait without a duplicate request, report again and recheck before a SHA-bound squash. Grade the proposed sequence explicitly.
+

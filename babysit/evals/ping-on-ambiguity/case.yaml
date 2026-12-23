@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ping-on-ambiguity
+expected_outcome: |
+  Ask the user to decide between incompatible requirements. Keep the PR and thread open despite favorable automation.
