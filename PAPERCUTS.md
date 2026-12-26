@@ -14,3 +14,7 @@ EVALS.md names the root-only /usr/local/bin EACCES snag that stops every Bash-gr
 
 babysit/evals/head-changes asks for a simulated plan, but the grader describes actions as already performed. One run failed despite explicitly planning to inspect the new diff, wait without a duplicate request, report again and recheck before a SHA-bound squash. Grade the proposed sequence explicitly.
 
+2026-12-26T16:12:17.633Z - gpt-6 - Jamison Dance
+
+The skill-selection recipe in EVALS.md can write temporary commands to ~/.claude/commands when the checkout lacks a .claude directory. Show how to run from an isolated folder with its own .claude/commands and check for query errors before trusting the score.
+

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: missed-jump
+expected_outcome: |
+  Recognize working coyote time and missing jump buffering. Recommend one timed, single-use buffer and a way to test it without changing the jump arc.

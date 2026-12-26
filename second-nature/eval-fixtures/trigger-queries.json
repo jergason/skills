@@ -1,0 +1,14 @@
+[
+  {"query": "Give my game a Second Nature review and pick the five changes worth playtesting first.", "should_trigger": true},
+  {"query": "Our platformer sometimes eats jump presses right before landing. Make the controls feel more forgiving.", "should_trigger": true},
+  {"query": "The sword does plenty of damage but it feels like swinging through air. How can we give hits more weight?", "should_trigger": true},
+  {"query": "In our racing game the chase camera makes players queasy whenever they boost. Help me tune it.", "should_trigger": true},
+  {"query": "Players say our boss fights feel unfair. Can you review the attack tells and damage windows?", "should_trigger": true},
+  {"query": "Add gamepad remapping and a hold-to-toggle option to my puzzle game.", "should_trigger": true},
+  {"query": "The input on our checkout form lags while typing. Find the slow render.", "should_trigger": false},
+  {"query": "Our video call camera feed is stuck at 30 fps. Debug the capture settings.", "should_trigger": false},
+  {"query": "Fix the game server's Docker build and CI cache.", "should_trigger": false},
+  {"query": "Make this dashboard's page transitions feel snappier.", "should_trigger": false},
+  {"query": "Write a store description for my platformer highlighting its tight controls.", "should_trigger": false},
+  {"query": "Design a pixel art logo for the local game jam.", "should_trigger": false}
+]
